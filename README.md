@@ -1,81 +1,59 @@
-# WebApp boilerplate with React JS and Flask API
+GameNet 🎮
 
-Build web applications using React.js for the front end and python/flask for your backend API.
+A curated social network for gamers. On GameNet, only video game companies can publish posts, so players get a clean, noise-free feed of news about the games, consoles and studios they actually care about — and can still like, comment and share.
 
-- Documentation can be found here: https://4geeks.com/docs/start/react-flask-template
-- Here is a video on [how to use this template](https://www.loom.com/share/f37c6838b3f1496c95111e515e83dd9b)
-- Integrated with Pipenv for package managing.
-- Fast deployment to Render [in just a few steps here](https://4geeks.com/docs/start/deploy-to-render-com).
-- Use of .env file.
-- SQLAlchemy integration for database abstraction.
+▶️ Watch the demo video (5 min)
 
-### 1) Installation:
+<!-- Optional: add timestamps once you check the video, e.g. **Jump to:** 0:00 Overview · 1:00 Gamer feed · 2:30 Company panel · 4:00 Admin panel -->
+Why GameNet?
 
-> If you use Github Codespaces (recommended) or Gitpod this template will already come with Python, Node and the Posgres Database installed. If you are working locally make sure to install Python 3.10, Node 
+Traditional social networks get saturated: everyone posts, and the news you want gets buried. GameNet flips the model:
 
-It is recomended to install the backend first, make sure you have Python 3.10, Pipenv and a database engine (Posgress recomended)
+Companies publish official news and updates.
+Gamers follow, react and discuss, without creating posts.
 
-1. Install the python packages: `$ pipenv install`
-2. Create a .env file based on the .env.example: `$ cp .env.example .env`
-3. Install your database engine and create your database, depending on your database you have to create a DATABASE_URL variable with one of the possible values, make sure you replace the valudes with your database information:
+The result is a focused feed where every post is relevant.
 
-| Engine    | DATABASE_URL                                        |
-| --------- | --------------------------------------------------- |
-| SQLite    | sqlite:////test.db                                  |
-| MySQL     | mysql://username:password@localhost:port/example    |
-| Postgress | postgres://username:password@localhost:5432/example |
+Features
+🕹️ Gamers (users)
+Follow your favorite games, consoles and video game companies.
+Discover news related to what you follow.
+Like, comment on and share posts.
+See your activity history: every comment and like in one place.
+🏢 Companies
+Dedicated company panel to create posts.
+Edit the company profile.
+🛠️ Admin
+Custom admin panel with full access to users, companies and content.
+Tech stack
+Layer	Technology
+Frontend	React
+Backend	Python, Flask (REST API)
+Database	Relational database with SQLAlchemy ORM
+Tooling	npm, Pipenv, Git/GitHub
+Role-based access
 
-4. Migrate the migrations: `$ pipenv run migrate` (skip if you have not made changes to the models on the `./src/api/models.py`)
-5. Run the migrations: `$ pipenv run upgrade`
-6. Run the application: `$ pipenv run start`
+GameNet has three roles, each with its own views and permissions:
 
-> Note: Codespaces users can connect to psql by typing: `psql -h localhost -U gitpod example`
+Role	Can do
+Gamer	Follow games/consoles/companies, like, comment, share, view own activity
+Company	Create posts, manage company profile
+Admin	Manage the whole platform from a custom panel
+Getting started
+bash
+# Backend
+pipenv install
+cp .env.example .env        # set DATABASE_URL and other variables
+pipenv run migrate
+pipenv run upgrade
+pipenv run start
 
-### Undo a migration
+# Frontend (in a second terminal)
+npm install
+npm run start
+About
 
-You are also able to undo a migration by running
+Built solo by Julian Sedano as the final project of the Full Stack Web Developer program at 4Geeks Academy (2026), starting from the academy's React + Flask template.
 
-```sh
-$ pipenv run downgrade
-```
-
-### Backend Populate Table Users
-
-To insert test users in the database execute the following command:
-
-```sh
-$ flask insert-test-users 5
-```
-
-And you will see the following message:
-
-```
-  Creating test users
-  test_user1@test.com created.
-  test_user2@test.com created.
-  test_user3@test.com created.
-  test_user4@test.com created.
-  test_user5@test.com created.
-  Users created successfully!
-```
-
-### **Important note for the database and the data inside it**
-
-Every Github codespace environment will have **its own database**, so if you're working with more people eveyone will have a different database and different records inside it. This data **will be lost**, so don't spend too much time manually creating records for testing, instead, you can automate adding records to your database by editing ```commands.py``` file inside ```/src/api``` folder. Edit line 32 function ```insert_test_data``` to insert the data according to your model (use the function ```insert_test_users``` above as an example). Then, all you need to do is run ```pipenv run insert-test-data```.
-
-### Front-End Manual Installation:
-
--   Make sure you are using node version 20 and that you have already successfully installed and runned the backend.
-
-1. Install the packages: `$ npm install`
-2. Start coding! start the webpack dev server `$ npm run start`
-
-## Publish your website!
-
-This boilerplate it's 100% read to deploy with Render.com and Heroku in a matter of minutes. Please read the [official documentation about it](https://4geeks.com/docs/start/deploy-to-render-com).
-
-### Contributors
-
-This template was built as part of the 4Geeks Academy [Coding Bootcamp](https://4geeksacademy.com/us/coding-bootcamp) by [Alejandro Sanchez](https://twitter.com/alesanchezr) and many other contributors. Find out more about our [Full Stack Developer Course](https://4geeksacademy.com/us/coding-bootcamps/part-time-full-stack-developer), and [Data Science Bootcamp](https://4geeksacademy.com/us/coding-bootcamps/datascience-machine-learning).
-
-You can find other templates and resources like this at the [school github page](https://github.com/4geeksacademy/).
+LinkedIn: linkedin.com/in/julian-sedano
+GitHub: github.com/ErosDevFS
